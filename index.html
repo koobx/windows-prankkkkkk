@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Windows Error</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0078d7;
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main {
+  width: 75%;
+  max-width: 750px;
+}
+.face { font-size: 85px; }
+h1 { font-size: 30px; font-weight: 400; }
+p { font-size: 19px; line-height: 1.6; }
+#percent { font-size: 20px; }
+</style>
+</head>
+<body>
+<main>
+<div class="face">:(</div>
+<h1>Your PC ran into a problem</h1>
+<p>We're collecting some error info, and then we'll restart for you.</p>
+<div id="percent">0% complete</div>
+</main>
+<script>
+let n = 0;
+let timer = setInterval(() => {
+  n += 5;
+  document.getElementById("percent").textContent =
+    n + "% complete";
+  if (n >= 100) {
+    clearInterval(timer);
+    document.body.style.background = "#080808";
+    document.querySelector("main").innerHTML =
+      "<h1>😂 GOT YOU!</h1><p>This was only a prank. Your PC is safe.</p>";
+  }
+}, 500);
+</script>
+</body>
+</html>
